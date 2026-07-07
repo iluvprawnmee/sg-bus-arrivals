@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SG Bus Arrivals</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1>SG Bus Arrivals</h1>
+        <p class="app__subtitle">Live timings via LTA DataMall</p>
+      </header>
+
+      <form id="lookup-form" class="lookup" autocomplete="off">
+        <div class="lookup__field">
+          <label for="busStopCode">Bus stop code</label>
+          <input
+            id="busStopCode"
+            name="busStopCode"
+            inputmode="numeric"
+            pattern="\d{5}"
+            placeholder="e.g. 83139"
+            maxlength="5"
+            required
+          />
+        </div>
+        <div class="lookup__field">
+          <label for="serviceNo">Service <span>(optional)</span></label>
+          <input id="serviceNo" name="serviceNo" placeholder="e.g. 15" maxlength="5" />
+        </div>
+        <button type="submit">Get arrivals</button>
+      </form>
+
+      <section id="status" class="status" aria-live="polite"></section>
+      <section id="results" class="results"></section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

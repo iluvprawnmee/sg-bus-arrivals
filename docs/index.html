@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SG Bus Arrivals — Team Overview</title>
+    <style>
+      :root {
+        --bg: #0f1720;
+        --surface: #1a2430;
+        --surface-2: #22303f;
+        --line: #2c3a4a;
+        --text: #e8eef4;
+        --muted: #8fa3b7;
+        --accent: #37d67a;
+        --accent-2: #6aa9ff;
+        --warn: #ffb020;
+        --radius: 14px;
+        --mono: "SF Mono", "Cascadia Code", Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: radial-gradient(1200px 700px at 50% -15%, #16222f, var(--bg));
+        color: var(--text);
+        line-height: 1.6;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+
+      header.hero { border-bottom: 1px solid var(--line); padding-bottom: 1.75rem; }
+      .badge {
+        display: inline-block; font-size: 0.72rem; letter-spacing: 0.08em;
+        text-transform: uppercase; color: var(--accent);
+        background: rgba(55, 214, 122, 0.1); border: 1px solid rgba(55, 214, 122, 0.3);
+        padding: 0.25rem 0.6rem; border-radius: 999px; margin-bottom: 1rem;
+      }
+      h1 { margin: 0; font-size: 2.2rem; letter-spacing: -0.02em; }
+      .tagline { color: var(--muted); font-size: 1.05rem; margin-top: 0.4rem; }
+
+      h2 {
+        font-size: 1.25rem; margin: 2.75rem 0 1rem; letter-spacing: -0.01em;
+        display: flex; align-items: center; gap: 0.55rem;
+      }
+      h2 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+      p { color: #cdd8e3; }
+      a { color: var(--accent-2); }
+
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+      @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 1.1rem 1.2rem;
+      }
+      .card h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+      .card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+      /* Flow diagram */
+      .flow { display: flex; flex-direction: column; gap: 0.5rem; }
+      .flow-step {
+        display: flex; gap: 0.9rem; align-items: flex-start;
+        background: var(--surface); border: 1px solid var(--line);
+        border-left: 3px solid var(--accent); border-radius: 10px; padding: 0.85rem 1rem;
+      }
+      .flow-step .n {
+        flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%;
+        background: var(--surface-2); color: var(--accent); font-weight: 700;
+        display: grid; place-items: center; font-size: 0.85rem;
+      }
+      .flow-step code { color: var(--accent); }
+      .flow-step .desc { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.88rem; }
+      .flow-arrow { text-align: center; color: var(--muted); font-size: 1rem; line-height: 0.5; }
+
+      table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.9rem; }
+      th, td { text-align: left; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--line); }
+      th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+      td code, .inline-code {
+        font-family: var(--mono); font-size: 0.85em;
+        background: var(--surface-2); padding: 0.1rem 0.4rem; border-radius: 6px; color: var(--accent);
+      }
+
+      pre {
+        background: #0b1219; border: 1px solid var(--line); border-radius: 12px;
+        padding: 1rem 1.1rem; overflow-x: auto; font-family: var(--mono);
+        font-size: 0.82rem; color: #d6e2ee;
+      }
+      pre .k { color: var(--accent-2); }
+      pre .s { color: var(--accent); }
+      pre .n { color: var(--warn); }
+      pre .c { color: var(--muted); }
+
+      .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+      .steps li {
+        position: relative; padding: 0.55rem 0 0.55rem 2.4rem;
+        border-bottom: 1px solid var(--line); color: #cdd8e3;
+      }
+      .steps li:last-child { border-bottom: none; }
+      .steps li::before {
+        counter-increment: step; content: counter(step);
+        position: absolute; left: 0; top: 0.5rem;
+        width: 26px; height: 26px; border-radius: 50%;
+        background: var(--surface-2); color: var(--accent);
+        display: grid; place-items: center; font-weight: 700; font-size: 0.82rem;
+      }
+
+      .note {
+        background: rgba(255, 176, 32, 0.08); border: 1px solid rgba(255, 176, 32, 0.3);
+        border-radius: 10px; padding: 0.85rem 1rem; color: #f0dcb8; font-size: 0.9rem;
+      }
+      .pill { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); }
+      footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <span class="badge">Internal · Service Overview</span>
+        <h1>SG Bus Arrivals API</h1>
+        <p class="tagline">
+          A lightweight Node.js service that returns real-time Singapore bus arrival
+          timings by proxying the LTA DataMall <code>BusArrival&nbsp;v3</code> API — with a
+          clean JSON contract and a minimal web lookup page.
+        </p>
+      </header>
+
+      <h2><span class="dot"></span>Why it exists</h2>
+      <p>
+        LTA DataMall's raw <code>BusArrival</code> payload is verbose and hands back
+        ISO timestamps rather than "minutes until arrival," with cryptic codes for load
+        and bus type. This service wraps that endpoint behind a single account key,
+        normalises the response into something clients can render directly, and keeps the
+        raw payload available on demand.
+      </p>
+
+      <h2><span class="dot"></span>What it does</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>⏱️ Minutes, not timestamps</h3>
+          <p>Computes minutes-to-arrival from LTA's estimates; already-due buses show 0.</p>
+        </div>
+        <div class="card">
+          <h3>🔤 Human-readable</h3>
+          <p>Decodes load (Seats/Standing), bus type (Single/Double/Bendy) and wheelchair access.</p>
+        </div>
+        <div class="card">
+          <h3>🔁 Raw escape hatch</h3>
+          <p><code>?raw=true</code> returns LTA's untouched JSON for power users.</p>
+        </div>
+        <div class="card">
+          <h3>🖥️ Built-in web page</h3>
+          <p>Type a stop code, see arrivals rendered — no separate frontend to deploy.</p>
+        </div>
+      </div>
+
+      <h2><span class="dot"></span>How a request flows</h2>
+      <div class="flow">
+        <div class="flow-step">
+          <span class="n">1</span>
+          <div>
+            <strong>Route</strong> — <code>routes/busArrival.routes.js</code>
+            <p class="desc">Maps <span class="inline-code">GET /api/bus-arrival/:busStopCode</span> to the controller.</p>
+          </div>
+        </div>
+        <div class="flow-arrow">▼</div>
+        <div class="flow-step">
+          <span class="n">2</span>
+          <div>
+            <strong>Controller</strong> — <code>controllers/busArrival.controller.js</code>
+            <p class="desc">Validates the 5-digit code, reads <span class="inline-code">serviceNo</span> / <span class="inline-code">raw</span>, decides raw vs. simplified.</p>
+          </div>
+        </div>
+        <div class="flow-arrow">▼</div>
+        <div class="flow-step">
+          <span class="n">3</span>
+          <div>
+            <strong>Service</strong> — <code>services/ltaDatamall.service.js</code>
+            <p class="desc">The only caller of LTA. Attaches the <span class="inline-code">AccountKey</span> header, normalises upstream/network errors.</p>
+          </div>
+        </div>
+        <div class="flow-arrow">▼</div>
+        <div class="flow-step">
+          <span class="n">4</span>
+          <div>
+            <strong>Transformer</strong> — <code>services/busArrival.transformer.js</code>
+            <p class="desc">Pure function (no I/O). Converts the raw payload into the simplified shape with minutes computed.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2><span class="dot"></span>API reference</h2>
+      <table>
+        <thead>
+          <tr><th>Method &amp; Path</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>GET /health</code></td><td>Liveness check → <code>{"status":"ok"}</code></td></tr>
+          <tr><td><code>GET /api/bus-arrival/:busStopCode</code></td><td>Simplified arrivals for a 5-digit stop code</td></tr>
+          <tr><td><code>&nbsp;&nbsp;?serviceNo=15</code></td><td>Filter to a single bus service</td></tr>
+          <tr><td><code>&nbsp;&nbsp;?raw=true</code></td><td>Return LTA's untouched JSON instead</td></tr>
+          <tr><td><code>GET /</code></td><td>Web lookup page (served from <code>public/</code>)</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:1.25rem; color: var(--muted); font-size: 0.9rem;">Example simplified response:</p>
+      <pre><span class="c">// GET /api/bus-arrival/83139</span>
+{
+  <span class="k">"busStopCode"</span>: <span class="s">"83139"</span>,
+  <span class="k">"services"</span>: [
+    {
+      <span class="k">"serviceNo"</span>: <span class="s">"15"</span>,
+      <span class="k">"operator"</span>: <span class="s">"GAS"</span>,
+      <span class="k">"arrivals"</span>: [
+        {
+          <span class="k">"estimatedArrival"</span>: <span class="s">"2024-01-01T12:03:30+08:00"</span>,
+          <span class="k">"minutesToArrival"</span>: <span class="n">4</span>,
+          <span class="k">"load"</span>: <span class="s">"Seats Available"</span>,
+          <span class="k">"wheelchairAccessible"</span>: <span class="k">true</span>,
+          <span class="k">"busType"</span>: <span class="s">"Single Deck"</span>
+        }
+      ]
+    }
+  ]
+}</pre>
+
+      <h2><span class="dot"></span>Run it locally</h2>
+      <ol class="steps">
+        <li><span class="pill">npm install</span></li>
+        <li>Copy <code>.env.example</code> → <code>.env</code> and set <code>LTA_ACCOUNT_KEY</code>
+          (<a href="https://datamall.lta.gov.sg/content/datamall/en/request-for-api.html">request a key</a>).</li>
+        <li><span class="pill">npm run dev</span> — starts on port 3000 with auto-reload.</li>
+        <li>Open <code>http://localhost:3000/</code> and enter a stop code (e.g. <code>83139</code>).</li>
+      </ol>
+
+      <div class="note" style="margin-top:1rem;">
+        <strong>Heads-up on corporate networks:</strong> if HTTPS to
+        <code>datamall2.mytransport.sg</code> is intercepted by a proxy, calls fail with a
+        TLS certificate error. Point <code>NODE_EXTRA_CA_CERTS</code> at your proxy's CA
+        bundle rather than disabling verification.
+      </div>
+
+      <h2><span class="dot"></span>Tech &amp; quality</h2>
+      <div class="grid">
+        <div class="card"><h3>Stack</h3><p>Node.js · Express · axios. No database, no build step.</p></div>
+        <div class="card"><h3>Config</h3><p>All env access centralised in <code>config/env.js</code>; key required at startup.</p></div>
+        <div class="card"><h3>Tests</h3><p>Jest + supertest, axios mocked. Run with <span class="pill">npm test</span> — no real key needed.</p></div>
+        <div class="card"><h3>Lint</h3><p>ESLint over <code>src</code> and <code>tests</code> via <span class="pill">npm run lint</span>.</p></div>
+      </div>
+
+      <footer>
+        SG Bus Arrivals API · internal team overview · see <code>CLAUDE.md</code> and
+        <code>README.md</code> in the repo for full detail.
+      </footer>
+    </div>
+  </body>
+</html>
